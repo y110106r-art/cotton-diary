@@ -1,0 +1,423 @@
+
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Cotton Diary</title>
+
+<style>
+
+* {
+
+  box-sizing: border-box;
+
+}
+
+body {
+
+  margin: 0;
+
+  background: #faf9f6;
+
+  color: #655c55;
+
+  font-family: Georgia, serif;
+
+}
+
+header {
+
+  height: 95px;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  border-bottom: 1px solid #cfc9c1;
+
+  background: #fffefa;
+
+}
+
+.logo {
+
+  font-size: 36px;
+
+  font-style: italic;
+
+  letter-spacing: 1px;
+
+  color: #80746b;
+
+}
+
+.layout {
+
+  display: grid;
+
+  grid-template-columns: 210px 1fr;
+
+  min-height: calc(100vh - 95px);
+
+}
+
+.sidebar {
+
+  border-right: 1px solid #cfc9c1;
+
+  background: #fffefa;
+
+}
+
+.category {
+
+  border-bottom: 1px solid #cfc9c1;
+
+}
+
+.category-title {
+
+  width: 100%;
+
+  padding: 24px 20px;
+
+  background: transparent;
+
+  border: none;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  color: #776b62;
+
+  font-family: Georgia, serif;
+
+  font-size: 18px;
+
+  cursor: pointer;
+
+}
+
+.category-content {
+
+  display: none;
+
+  padding: 8px 15px 18px;
+
+  background: #faf8f4;
+
+}
+
+.category-content.open {
+
+  display: block;
+
+}
+
+.category-content button {
+
+  display: block;
+
+  width: 100%;
+
+  text-align: left;
+
+  border: none;
+
+  background: transparent;
+
+  padding: 10px 8px;
+
+  color: #93857b;
+
+  font-size: 13px;
+
+  cursor: pointer;
+
+}
+
+.category-content button:hover {
+
+  background: #eee8e1;
+
+}
+
+.canvas {
+
+  min-width: 0;
+
+  position: relative;
+
+  min-height: calc(100vh - 95px);
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: flex-start;
+
+  overflow: hidden;
+
+  background: #faf9f6;
+
+}
+
+.canvas-label {
+
+  position: absolute;
+
+  top: 22px;
+
+  left: 25px;
+
+  font-size: 10px;
+
+  letter-spacing: 2px;
+
+  color: #b5aaa0;
+
+}
+
+.man-container {
+
+  position: relative;
+
+  width: min(440px, 65%);
+
+  height: min(760px, calc(100vh - 135px));
+
+  min-height: 520px;
+
+  margin-top: 35px;
+
+}
+
+.man-container svg {
+
+  width: 100%;
+
+  height: 100%;
+
+  overflow: visible;
+
+}
+
+.clothes-layer {
+
+  position: absolute;
+
+  inset: 0;
+
+  pointer-events: none;
+
+}
+
+.clothes-layer img {
+
+  position: absolute;
+
+  width: 100%;
+
+  height: 100%;
+
+  object-fit: contain;
+
+}
+
+@media(max-width: 600px) {
+
+  header { height: 75px; }
+
+  .logo { font-size: 28px; }
+
+  .layout {
+
+    grid-template-columns: 105px 1fr;
+
+    min-height: calc(100vh - 75px);
+
+  }
+
+  .category-title {
+
+    padding: 18px 9px;
+
+    font-size: 14px;
+
+  }
+
+  .category-content { padding: 5px; }
+
+  .category-content button { font-size: 11px; }
+
+  .canvas { min-height: calc(100vh - 75px); }
+
+  .man-container {
+
+    width: 95%;
+
+    height: calc(100vh - 125px);
+
+    min-height: 450px;
+
+    margin-top: 35px;
+
+  }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+  <div class="logo">Cotton Diary</div>
+
+</header>
+
+<div class="layout">
+
+  <aside class="sidebar">
+
+    <div class="category">
+
+      <button class="category-title" onclick="toggleCategory('clothing')">
+
+        <span>服装</span>
+
+        <span>⌄</span>
+
+      </button>
+
+      <div class="category-content" id="clothing">
+
+        <button>Tops</button>
+
+        <button>Bottoms</button>
+
+        <button>Dresses</button>
+
+        <button>Outerwear</button>
+
+        <button>Shoes</button>
+
+      </div>
+
+    </div>
+
+    <div class="category">
+
+      <button class="category-title" onclick="toggleCategory('accessories')">
+
+        <span>饰品</span>
+
+        <span>⌄</span>
+
+      </button>
+
+      <div class="category-content" id="accessories">
+
+        <button>Necklaces</button>
+
+        <button>Earrings</button>
+
+        <button>Bags</button>
+
+        <button>Other</button>
+
+      </div>
+
+    </div>
+
+  </aside>
+
+  <main class="canvas">
+
+    <div class="canvas-label">MY DRESSING SPACE</div>
+
+    <div class="man-container">
+
+      <svg viewBox="0 0 300 650" xmlns="http://www.w3.org/2000/svg">
+
+        <!-- Neck -->
+
+        <path d="M125 30 Q150 38 175 30 L184 95
+
+                 L215 111 L258 130
+
+                 Q270 135 266 155
+
+                 L230 305 L245 380
+
+                 Q270 440 270 620
+
+                 Q150 645 30 620
+
+                 Q30 440 55 380
+
+                 L70 305 L34 155
+
+                 Q30 135 42 130
+
+                 L85 111 L116 95 Z"
+
+              fill="none"
+
+              stroke="#b7aaa0"
+
+              stroke-width="1.5"/>
+
+        <!-- Neck top -->
+
+        <ellipse cx="150" cy="30" rx="25" ry="5"
+
+                 fill="none" stroke="#b7aaa0"
+
+                 stroke-width="1.2"/>
+
+        <!-- Neck bottom -->
+
+        <path d="M116 95 Q150 105 184 95"
+
+              fill="none" stroke="#b7aaa0"
+
+              stroke-width="1.2"/>
+
+      </svg>
+
+      <div class="clothes-layer" id="clothesLayer"></div>
+
+    </div>
+
+  </main>
+
+</div>
+
+<script>
+
+function toggleCategory(id) {
+
+  const panel = document.getElementById(id);
+
+  panel.classList.toggle('open');
+
+}
+
+</script>
+
+</body>
+
+</html>
